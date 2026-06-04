@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ignacy Krasicki</title>   
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"> 
+
+<style>
+
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.8);
+
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.modal-content{
+    width:100%;
+    height:100%;
+
+    background:#111827;
+
+    padding:40px;
+    box-sizing:border-box;
+
+    overflow-y:auto;
+}
+
+.modal-content img{
+    width:100%;
+    max-height:500px;
+    object-fit:contain;
+}
+
+
+.close{
+    float:right;
+    font-size:28px;
+    cursor:pointer;
+}
+
+body {
+    margin: 0;
+    font-family: 'Arial';
+    background:linear-gradient(180deg,#070b1a,#0f172a,#111827);
+    color: white;
+    overflow-x:hidden;
+} 
+.works{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:20px;
+
+    max-width:1000px;
+    margin:50px auto;
+}
+
+.bio-card{
+    display:grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap:30px;
+    max-width:1400px;
+}
+
+.bio {
+    min-width: 0;
+}
+
+
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:4rem;
+}
+
+.hero p{
+    opacity:0.7;
+}
+
+.block{
+    display:flex;
+    padding:80px 10%;
+}
+
+.block.alt{
+    justify-content:flex-end;
+}
+
+.block.center{
+    justify-content:center;
+}
+
+.work-card{
+    background:rgba(255,255,255,0.06);
+    padding:25px;
+    border-radius:16px;
+
+    transition:0.3s;
+}
+
+.work-card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+}
+
+.work-card:hover{
+    transform:translateY(-10px);
+    background:rgba(255,255,255,0.1);
+}
+
+.work-card h3{
+    margin-bottom:10px;
+    color:#60a5fa;
+}
+
+.work-card p{
+    line-height:1.5;
+    opacity:0.9;
+}
+
+.timeline-section{
+  padding:80px 10%;
+}
+
+.timeline-section h2{
+  text-align:center;
+  margin-bottom:30px;
+  padding:80px 20px;
+    overflow:hidden;
+}
+
+.timeline-horizontal{
+  display:flex;
+  gap:20px;
+
+  overflow-x:auto;
+  overflow-y:hidden;
+
+  padding:20px;
+
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  overscroll-behavior: contain;
+
+  width:100%;
+
+  /* ВАЖНО */
+  flex-wrap:nowrap;
+}
+
+.timeline-horizontal::-webkit-scrollbar{
+  display:none;
+}
+
+.t-item{
+  min-width:300px;
+  flex:0 0 auto;
+
+  background:rgba(255,255,255,0.06);
+  padding:20px;
+  border-radius:20px;
+
+  scroll-snap-align:center;
+
+  transition:0.3s;
+}
+
+.t-item:hover{
+  transform:scale(1.05);
+  background:rgba(255,255,255,0.12);
+  flex: 0 0 auto;
+  min-width:300px;
+   overflow: hidden;
+}
+
+.year{
+  font-size:24px;
+  color:#60a5fa;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+.text{
+    font-size:1rem;
+    color:#fff;
+}
+
+section{ 
+    display:block;
+    padding:80px 20px;
+  
+}
+
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.layout{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+    border:2px solid blue;
+
+    max-width:none;
+    margin:0;
+    padding:0;
+}
+
+.img-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.img-modal img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:12px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+    transform:scale(0.9);
+    transition:0.3s;
+}
+
+.img-modal.show{
+    display:flex;
+}
+
+
+@media (max-width: 900px){
+    .layout{
+        grid-template-columns:1fr;
+    }
+}
+
+h1 {
+    font-size: 3em;
+}  
+
+.card {
+    display:grid;
+    grid-template-columns:250px 1fr;
+    gap:30px;
+    width:100%;
+    max-width:1000px;
+    margin: 0;
+    transition:0.3s;
+    box-sizing:border-box;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(10px);
+    transition:0.3s;
+}
+
+.card:hover{
+
+transform:translateY(-10px) scale(1.03);
+
+}
+
+.card img{
+   width:250px;
+    height:350px;
+    transition:0.4s;
+
+    object-fit:cover;
+
+    border-radius:20px;
+}
+.content{
+    max-width:700px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.content p{
+    line-height:1.6;
+    margin-bottom:12px;
+    margin-top:0;
+}
+
+/* Chrome / Edge */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* Firefox */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.15) transparent;
+}
+
+.footer {
+  text-align: center;
+  padding: 40px;
+  opacity: 0.6;
+  font-size: 14px;
+}
+
+
+</style>
+</head>
+
+<body>
+<section>
+
+    <section data-aos="fade-up">
+        <header class="hero">
+            <h1>Ignacy Krasicki</h1>
+            <p>Biografia i dzieła</p>
+        </header>
+    </section>
+</section>
+
+<section class="timeline-section">
+    <h2>Oś czasu</h2>
+    <div class="timeline-horizontal" id="timeline">
+      <div class="t-item">
+        <div class="year">1735</div>
+        <div class="text">Urodzenie w Dubiecku</div>
+      </div>
+
+      <div class="t-item">
+        <div class="year">1766</div>
+        <div class="text">Biskup Warmii</div>
+      </div>
+
+      <div class="t-item">
+        <div class="year">1776</div>
+        <div class="text">Mikołaja Doświadczyńskiego przypadki</div>
+      </div>
+
+      <div class="t-item">
+        <div class="year">1795</div>
+        <div class="text">Arcybiskup Gniezna</div>
+      </div>
+
+      <div class="t-item">
+        <div class="year">1801</div>
+        <div class="text">Śmierć w Berlinie</div>
+      </div>
+
+  </div>
+</section>
+
+
+
+<!-- биография -->
+<section class = "block alt" data-aos="fade-right">
+   <div class="card bio-card">
+        <img src="Ignacy Krasicki.jpeg" class="zoomable" alt="Фото" onclick="openImage(this)">
+            
+            <div class="bio">
+            <h2>Biografia</h2>
+            <p>Pochodzenie i młodość: Urodził się 3 lutego 1735 roku w Dubiecku nad Sanem w zubożałej rodzinie magnackiej. Zgodnie z wolą rodziców przeznaczono go do stanu duchownego. Kształcił się m.in. w seminarium w Warszawie oraz studiował w Rzymie.</p>
+            <p>Szybka kariera: Po powrocie do Polski został sekretarzem prymasa, a w wieku zaledwie 31 lat (w 1766 roku) otrzymał sakrę biskupią i został biskupem warmińskim.</p>
+            <p>Związki z królem: Był bliskim przyjacielem i zaufanym doradcą króla Stanisława Augusta Poniatowskiego. Stał się jedną z głównych postaci polskiego Oświecenia.</p>
+            <p>Trudne czasy (Zabory): Po I rozbiorze Polski w 1772 roku Warmia została wcielona do Prus. Krasicki stał się poddanym króla pruskiego, Fryderyka II Wielkiego, z którym – mimo trudnej sytuacji politycznej – potrafił utrzymać dobre, intelektualne relacje.</p>
+            <p>Koniec życia: W 1795 roku został mianowany arcybiskupem gnieźnieńskim (prymasem Polski). Zmarł 14 marca 1801 roku w Berlinie, a jego szczątki przewieziono później do katedry w Gnieźnie.</p>
+            </div>
+    </div>
+</section>
+
+
+<!-- книги -->
+<section class = "block center" data-aos="fade-up">
+
+     <h1>Znane dzieła</h1>
+
+    <div class="works">
+
+        <div class="work-card" onclick="openModal('bajki')">
+            <img src="bajki.jpg" alt="">
+            <h3>Bajki i przypowieści </h3>
+            <p>Zbiór satyrycznych bajek o ludzkich wadach.</p>
+        </div>
+
+        <div class="work-card" onclick="openModal('satyry')">
+            <img src="satyry.jpg" alt="">
+            <h3>Satyry </h3>
+            <p>Ostra satyra na społeczeństwo i modę tamtych czasów.</p>
+        </div>
+
+        <div class="work-card" onclick="openModal('przypadki')">
+            <img src="przypadki.jpg" alt="">
+            <h3>Mikołaja Doświadczyńskiego przypadki </h3>
+            <p>Pierwsza polska powieść nowożytna.</p>
+        </div>
+
+        <div class="work-card">
+            <img src="monacho.jpg" alt="" onclick="openModal('monachomachia')">
+            <h3>Monachomachia </h3>
+            <p>Humorystyczny poemat o mnichach.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!--что делал -->
+<section class = "block alt" data-aos="fade-left">
+    <div class="card">
+        <img src="obiady-czwartkowe.jpg" class="zoomable" alt="Фото" onclick="openImage(this)">
+        <img src="5799f366c92c5.jpg" class="zoomable" alt="Фото" onclick="openImage(this)">
+        <h2>Co zrobił?</h2>
+            <p>Twórca polskiej bajki i satyry: Doprowadził te gatunki do mistrzostwa. Napisał m.in. Bajki i przypowieści oraz Satyry (np. Do króla, Żona modna), w których w sposób dowcipny, ale i ostry krytykował wady polskiego społeczeństwa, głupotę, pijaństwo i ślepą modę na zagraniczną kulturę.</p>
+            <p> Autor pierwszej polskiej powieści: Napisał książkę Mikołaja Doświadczyńskiego przypadki (1776 r.), która jest uznawana za pierwszą nowoczesną powieść w języku polskim. Ma charakter edukacyjny i przygodowy, a jednocześnie jest pełna humoru i satyry na ówczesne obyczaje.</p>
+            <p>Współtwórca „Monitora”: Był jednym z głównych założycieli i publicystów tego słynnego czasopisma społeczno-politycznego, które walczyło o reformę państwa i edukacji w duchu Oświecenia.</p>
+            <p>Obiady czwartkowe: Był stałym i jednym z najważniejszych gości słynnych spotkań literacko-naukowych organizowanych przez króla Stanisława Augusta Poniatowskiego.</p>
+            <p>Dzieła poematów heroikomicznych: Napisał słynną Monachomachię (Wojnę mnichów) oraz Antymonachomachię, w których wyśmiewał lenistwo, obżarstwo i ciemnotę panującą w ówczesnych klasztorach.</p>
+        
+    </div>
+</section>
+
+
+<!--интересные факты -->
+<section class = "block" data-aos="flip-left">
+    <div class="card">
+        <h2>Ciekawostki</h2>
+    <p>Książę poetów bez powołania?: Choć zrobił zawrotną karierę w Kościele i został prymasem, powszechnie uważano, że nie miał wielkiego powołania duchownego. Był typowym człowiekiem światowym, intelektualistą i dyplomatą, który kochał luksus i literaturę bardziej niż teologię.</p>
+    <p>Motto życiowe: To z jego utworu Święta miłości kochanej ojczyzny pochodzą słowa, które stały się hymnem Szkoły Rycerskiej i jednym z najważniejszych polskich tekstów patriotycznych.</p>
+    <p>Dystans do samego siebie: Kiedy jego Monachomachia (ostry atak na wady mnichów) wywołała gigantyczny skandal obyczajowy, Krasicki... napisał Antymonachomachię. Pozornie miał w niej przeprosić urażonych duchownych, ale w rzeczywistości zrobił to tak ironicznie, że wyśmiał ich po raz kolejny.</p>
+    <p>Pasja ogrodnicza: Krasicki uwielbiał projektować ogrody. Swoje rezydencje biskupie w Lidzbarku Warmińskim i Smolajnach zamienił w przepiękne, modne parki, które były podziwiane w całej Europie.</p>
+    <p>Kolekcjoner i esteta: Kochał otaczać się pięknymi przedmiotami. Zbierał rzadkie książki, obrazy, rzeźby oraz unikalną porcelanę, na co wydawał ogromne sumy pieniędzy, przez co regularnie borykał się z długami.</p>
+    </div>
+</section>
+
+
+<footer class="footer">
+  <p>Zrobił: Kocherovskyi Mykyta , Rusłan Rydel</p>
+</footer>
+
+
+
+
+
+
+
+<div id="imgModal" class="img-modal" onclick="closeImage()">
+    <img id="imgModalContent">
+</div>
+
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+
+        <img id="modal-img">
+        <h2 id="modal-title"></h2>
+        <p id="modal-text"></p>
+
+    </div>
+</div>
+
+<!-- AOS SCRIPT -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({
+    duration:2000,
+    once:false
+});
+</script>
+
+<script>
+const timeline = document.getElementById("timeline");
+
+timeline.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  timeline.scrollLeft += e.deltaY;
+});
+</script>
+
+<script>
+  const timeline = document.getElementById("timeline");
+  if (!timeline) return;
+
+  let speed = 2;
+
+  const timer = setInterval(() => {
+    timeline.scrollLeft += speed;
+
+    const max = timeline.scrollWidth - timeline.clientWidth;
+
+    if (timeline.scrollLeft >= max) {
+      clearInterval(timer);
+
+      setTimeout(() => {
+        document.querySelector(".bio-card")
+          ?.scrollIntoView({ behavior: "smooth" });
+      }, 500);
+    }
+  }, 10);
+</script>
+
+<script>
+function openImage(img){
+    const modal = document.getElementById("imgModal");
+    const modalImg = document.getElementById("imgModalContent");
+
+    modal.classList.add("show");
+    modalImg.src = img.src;
+}
+
+function closeImage(){
+    document.getElementById("imgModal").classList.remove("show");
+}
+</script>
+
+<script>
+const data = {
+    bajki:{
+        title:"Bajki i przypowieści",
+        text: [
+  "To jeden z najważniejszych zbiorów literatury polskiego oświecenia (1779).",
+  "Książka zawiera krótkie, często rymowane bajki, w których bohaterami są zwierzęta lub symboliczne postacie.",
+  "Autor pokazuje ludzkie wady – chciwość, głupotę, egoizm – i wyciąga morał.",
+  "Teksty są krótkie, łatwe do zrozumienia, ale mają głębszy sens."
+    ],
+        img:"bajki.jpg",
+    },
+    satyry:{
+        title:"Satyry",
+        text: [
+  "To zbiór utworów, w których Krasicki krytykuje wady polskiego społeczeństwa.",
+  "Najsłynniejsze to Do króla (krytyka bezmyślnego naśladowania obcych wzorców) oraz Żona modna (ostry atak na modę na francuszczyznę).",
+  "Satyry są pełne dowcipu, ale i gorzkiej prawdy o ludzkich słabościach."
+        ],
+        img:"satyry.jpg",
+    },
+    przypadki:{
+        title:"Mikołaja Doświadczyńskiego przypadki",
+        text: [
+  "To pierwsza polska powieść nowożytna (1776).",
+  "Opowiada o młodym szlachcicu, który w wyniku różnych perypetii trafia do egzotycznych miejsc, przeżywa przygody i zdobywa mądrość życiową.",
+  "Książka ma charakter edukacyjny, ale jest też pełna humoru i satyry na ówczesne obyczaje."
+        ],
+        img:"przypadki.jpg",
+    },
+    monachomachia:{
+        title:"Monachomachia",
+        text: [
+         "Przedstawia kłótnię i absurdalną ‘wojnę’ między zakonnikami, pokazując ich lenistwo, głupotę i brak prawdziwej pobożności.",
+        "Utwór ma charakter ironiczny i krytyczny – pokazuje upadek moralny części duchowieństwa.",
+        ],
+        img:"monacho.jpg",
+    }
+}
+
+function openModal(key){
+    document.getElementById("modal").style.display = "flex";
+    document.getElementById("modal-title").innerText = data[key].title;
+    document.getElementById("modal-text").innerHTML =
+    data[key].text.map(p => `<p>${p}</p>`).join("");
+    document.getElementById("modal-img").src = data[key].img;
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display = "none";
+}
+</script>
+
+
+</body>
+</html>
